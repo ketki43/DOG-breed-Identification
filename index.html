@@ -1,0 +1,391 @@
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Dog Breed Identification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+    
+</head>
+<body class="bg-white font-roboto">
+    <div class="container mx-auto p-4">
+        <header class="flex justify-between items-center mb-8">
+            <div class="flex items-center justify-center w-full">
+                <img alt="Cute logo of a black dog paw on a pink background" class="mr-4 rounded-full" height="100" src="https://static.vecteezy.com/system/resources/previews/009/551/676/non_2x/shy-dog-logo-illustration-depicting-shy-dog-suitable-for-pet-company-free-vector.jpg" width="200"/>
+                <h1 class="text-6xl font-bold tracking-widest text-center font-cursive title-gradient">BreedExplorer</h1>
+            </div>
+            <div class="relative">
+                <button class="text-5xl focus:outline-none" id="menu-button">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="absolute right-0 mt-2 w-48 bg-white border rounded-lg shadow-lg hidden" id="dropdown-menu">
+                    <a class="block px-4 py-2 text-black hover:bg-gray-200" href="#how-to-use">How to Use</a>
+                    <a class="block px-4 py-2 text-black hover:bg-gray-200" href="#faq">FAQ</a>
+                    <a class="block px-4 py-2 text-black hover:bg-gray-200" href="#resources">Resources</a>
+                    <a class="block px-4 py-2 text-black hover:bg-gray-200" href="#fun-facts">Fun Facts</a>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <div class="flex flex-col md:flex-row items-center bg-white p-6 rounded-lg shadow-inner">
+                 <h2 class="text-5xl font-bold text-black mb-4 text-left">
+                  Welcome to BreedIdentifier
+                 </h2>
+                 <div class="note-paper">
+                  <p class="text-black mb-4 text-center md:text-left md:mr-6 text-2xl">
+                   Snap a photo of your dog, and our AI will identify its breed and provide comprehensive details including
+                   <span class="font-extrabold">
+                    diet
+                   </span>
+                   ,
+                   <span class="font-extrabold">
+                    origin
+                   </span>
+                   , and
+                   <span class="font-extrabold">
+                    living conditions
+                   </span>
+                   .
+                  </p>
+                 </div>
+                </div>
+               </section>
+
+               <section class="bg-white p-6 rounded-lg shadow-lg mb-8">
+                <h2 class="text-5xl font-bold text-black mb-4 text-center">🐾 Identify Your Dog in 3 Simple Steps! 🐾</h2>
+                
+                <div class="accordion">
+                    <!-- Step 1 -->
+                    <div class="accordion-item mb-4">
+                        <button class="accordion-header cursor-pointer font-medium text-lg text-black w-full text-center focus:outline-none border-2 border-gray-300 rounded-lg p-4 transition duration-300 hover:bg-gray-200 focus:ring-2 focus:ring-blue-500">
+                            <span class="font-bold">Step 1: Upload an Image</span>
+                            <i class="fas fa-chevron-down float-right"></i>
+                        </button>
+                        <div class="accordion-content text-black mt-2 p-4 border-l-4 border-black rounded-lg flex flex-col items-center hidden">
+                            <img alt="Upload Image" class="w-full h-auto max-w-xs mt-4 mx-auto transition transform hover:scale-105" src="https://storage.googleapis.com/a1aa/image/v8ZrQZEvcMRPuy-HemOyp2Q03F70vpEWbESoGLDr4Rk.jpg" width="100"/>
+                            <p class="text-center font-bold mt-4">Click on the upload button and select a picture of your dog.</p>
+                        </div>
+                    </div>
+            
+                    <!-- Step 2 -->
+                    <div class="accordion-item mb-4">
+                        <button class="accordion-header cursor-pointer font-medium text-lg text-black w-full text-center focus:outline-none border-2 border-gray-300 rounded-lg p-4 transition duration-100 hover:bg-gray-200 focus:ring-2 focus:ring-blue-500">
+                            <span class="font-bold">Step 2: Click Predict</span>
+                            <i class="fas fa-chevron-down float-right"></i>
+                        </button>
+                        <div class="accordion-content text-black mt-2 p-4 border-l-4 border-black rounded-lg flex flex-col items-center hidden">
+                            <img alt="Click Predict" class="w-full h-auto max-w-xs mt-4 mx-auto transition transform hover:scale-105" src="https://storage.googleapis.com/a1aa/image/ya2W3Uz9oxaNsfa1U33yiZfRYI3FzIU_77E_rrJn1bk.jpg" width="100"/>
+                            <p class="text-center font-bold mt-4">Press the 'Predict' button to let the AI analyze your dog's breed.</p>
+                        </div>
+                    </div>
+            
+                    <!-- Step 3 -->
+                    <div class="accordion-item mb-4">
+                        <button class="accordion-header cursor-pointer font-medium text-lg text-black w-full text-center focus:outline-none border-2 border-gray-300 rounded-lg p-4 transition duration-300 hover:bg-gray-200 focus:ring-2 focus:ring-blue-500">
+                            <span class="font-bold">Step 3: View Results</span>
+                            <i class="fas fa-chevron-down float-right"></i>
+                        </button>
+                        <div class="accordion-content text-black mt-2 p-4 border-l-4 border-black rounded-lg flex flex-col items-center hidden">
+                            <img alt="View Results" class="w-full h-auto max-w-xs mt-4 mx-auto transition transform hover:scale-105" src="https://storage.googleapis.com/a1aa/image/CEJgNpFVrG2XT4danLnBZrTdEczT0rHyfiPZMGVq1I8.jpg" width="300"/>
+                            <p class="text-center font-bold mt-4">See the identified breed along with additional information.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+
+            <section class="bg-white p-10 rounded-lg shadow-lg w-full max-w-8xl mx-auto mb-8 hover-effect">
+                <form class="flex flex-col items-center" id="dog-form">
+                 <label class="text-3xl font-extrabold mb-4 text-black w-full text-center" for="dog-image">
+                  Upload a picture of your dog:
+                 </label>
+                 <input accept="image/*" class="mb-6 p-6 border-2 border-gray-400 rounded-full w-full max-w-6xl font-bold text-black bg-white text-xl input-hover-effect" id="dog-image" type="file"/>
+                 <button class="bg-black text-white px-6 py-2 rounded-lg font-bold shadow-md transition button-hover-effect" id="predict-button" type="button">
+                  <i class="fas fa-dog">
+                  </i>
+                  Predict
+                 </button>
+                </form>
+               </section>
+               <section class="mt-8 p-6 rounded-lg shadow-lg w-full max-w-8xl mx-auto result-bg hidden result-hover-effect" id="result">
+                <h2 class="text-2xl font-bold mb-4 text-center text-black">
+                 Prediction Result
+                </h2>
+                <img id="dog-preview" src="" alt="Uploaded dog image" class="w-full h-auto mb-4">
+                <p id="breed-info" class="text-lg text-black"></p>
+            </section>
+
+            <section id="faq" class="bg-white p-6 rounded-lg shadow-lg mt-8 w-full max-w-8xl mx-auto">
+                <h2 class="text-4xl font-bold text-black mb-4 text-center">🐶 Frequently Asked Questions 🐶</h2>
+                <div class="accordion">
+                    <div class="accordion-item mb-4">
+                        <button class="accordion-header cursor-pointer font-medium text-lg text-black w-full text-left focus:outline-none border-2 border-gray-300 rounded-lg p-4 hover:bg-gray-200 transition duration-300">
+                            <span class="font-bold">🐾 What is BreedIdentifier? 🐾</span>
+                            <i class="fas fa-chevron-down float-right"></i>
+                        </button>
+                        <div class="accordion-content text-black mt-2 hidden p-4 border-l-4 border-black rounded-lg">
+                            <p>BreedIdentifier is an AI-powered tool that helps you identify the breed of your dog by analyzing a picture you upload.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-4">
+                        <button class="accordion-header cursor-pointer font-medium text-lg text-black w-full text-left focus:outline-none border-2 border-gray-300 rounded-lg p-4 hover:bg-gray-200 transition duration-300">
+                            <span class="font-bold">🐾 How accurate is the breed prediction? 🐾</span>
+                            <i class="fas fa-chevron-down float-right"></i>
+                        </button>
+                        <div class="accordion-content text-black mt-2 hidden p-4 border-l-4 border-black rounded-lg">
+                            <p>Our AI model is trained on a large dataset of dog images and can provide highly accurate breed predictions. However, the accuracy may vary depending on the quality and angle of the uploaded image.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-4">
+                        <button class="accordion-header cursor-pointer font-medium text-lg text-black w-full text-left focus:outline-none border-2 border-gray-300 rounded-lg p-4 hover:bg-gray-200 transition duration-300">
+                            <span class="font-bold">🐾 Is BreedIdentifier free to use? 🐾</span>
+                            <i class="fas fa-chevron-down float-right"></i>
+                        </button>
+                        <div class="accordion-content text-black mt-2 hidden p-4 border-l-4 border-black rounded-lg">
+                            <p>Yes, BreedIdentifier is completely free to use. You can upload as many pictures as you like and get breed predictions without any cost.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-4">
+                        <button class="accordion-header cursor-pointer font-medium text-lg text-black w-full text-left focus:outline-none border-2 border-gray-300 rounded-lg p-4 hover:bg-gray-200 transition duration-300">
+                            <span class="font-bold">🐾 Can I use BreedIdentifier for other animals? 🐾</span>
+                            <i class="fas fa-chevron-down float-right"></i>
+                        </button>
+                        <div class="accordion-content text-black mt-2 hidden p-4 border-l-4 border-black rounded-lg">
+                            <p>Currently, BreedIdentifier is designed specifically for identifying dog breeds. We may expand to other animals in the future.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resources" class="bg-white p-6 rounded-lg shadow-lg mt-8 w-full max-w-8xl mx-auto">
+                <h2 class="text-4xl font-bold text-black mb-4 text-center">Resources and Further Learning</h2>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-black">
+                    <li class="mb-2 flex items-center">
+                        <img alt="AKC" class="w-12 h-12 rounded-full mr-4" src="https://storage.googleapis.com/a1aa/image/LLvMrHIQY95mwRWC28pJZuIyCVIApFz3Fx9Md_iWFeU.jpg" />
+                        <a class="text-dark-purple" href="https://www.akc.org/dog-breeds/">American Kennel Club - Dog Breeds</a>
+                    </li>
+                    <li class="mb-2 flex items-center">
+                        <img alt="Dog Breed Info" class="w-12 h-12 rounded-full mr-4" src="https://storage.googleapis.com/a1aa/image/LLvMrHIQY95mwRWC28pJZuIyCVIApFz3Fx9Md_iWFeU.jpg" />
+                        <a class="text-dark-purple" href="https://www.dogbreedinfo.com/">Dog Breed Info Center</a>
+                    </li>
+                   
+                    <li class="mb-2 flex items-center">
+                        <img alt="Petfinder" class="w-12 h-12 rounded-full mr-4" src="https://storage.googleapis.com/a1aa/image/LLvMrHIQY95mwRWC28pJZuIyCVIApFz3Fx9Md_iWFeU.jpg" />
+                        <a class="text-dark-purple" href="https://www.petfinder.com/dog-breeds/">Petfinder - Dog Breeds</a>
+                    </li>
+                    <li class="mb-2 flex items-center">
+                        <img alt="DogTime" class="w-12 h-12 rounded-full mr-4" src="https://storage.googleapis.com/a1aa/image/LLvMrHIQY95mwRWC28pJZuIyCVIApFz3Fx9Md_iWFeU.jpg" />
+                        <a class="text-dark-purplee" href="https://www.dogtime.com/dog-breeds">DogTime - Dog Breeds</a>
+                    </li>
+                    <li class="mb-2 flex items-center">
+                        <img alt="Vetstreet" class="w-12 h-12 rounded-full mr-4" src="https://storage.googleapis.com/a1aa/image/LLvMrHIQY95mwRWC28pJZuIyCVIApFz3Fx9Md_iWFeU.jpg" />
+                        <a class="text-dark-purple" href="https://www.vetstreet.com/dogs/dog-breeds">Vetstreet - Dog Breeds</a>
+                    </li>
+                    <li class="mb-2 flex items-center">
+                        <img alt="The Spruce Pets" class="w-12 h-12 rounded-full mr-4" src="https://storage.googleapis.com/a1aa/image/LLvMrHIQY95mwRWC28pJZuIyCVIApFz3Fx9Md_iWFeU.jpg" />
+                        <a class="text-dark-purple" href="https://www.thesprucepets.com/dog-breeds-4162153">The Spruce Pets - Dog Breeds</a>
+                    </li>
+                    <li class="mb-2 flex items-center">
+                        <img alt="Rover" class="w-12 h-12 rounded-full mr-4" src="https://storage.googleapis.com/a1aa/image/LLvMrHIQY95mwRWC28pJZuIyCVIApFz3Fx9Md_iWFeU.jpg" />
+                        <a class="text-dark-purple" href="https://www.rover.com/blog/dog-breeds/">Rover - Dog Breeds</a>
+                    </li>
+                    <li class="mb-2 flex items-center">
+                        <img alt="Purina" class="w-12 h-12 rounded-full mr-4" src="https://storage.googleapis.com/a1aa/image/LLvMrHIQY95mwRWC28pJZuIyCVIApFz3Fx9Md_iWFeU.jpg" />
+                        <a class="text-dark-purple" href="https://www.purina.com/dogs/dog-breeds">Purina - Dog Breeds</a>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="fun-facts" class="bg-white p-6 rounded-lg shadow-lg mt-8">
+                <div class="flex items-center justify-between mb-4">
+                    <i class="fas fa-sync-alt text-black hover:text-gray-800 cursor-pointer" id="refresh-facts"></i>
+                    <h2 class="text-4xl font-bold text-black flex-grow text-center">Fun Facts About Dog Breeds</h2>
+                </div>
+                <div id="facts-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Facts will be loaded here by JavaScript -->
+                </div>
+            </section>
+            <section class="bg-white p-6 rounded-lg shadow-lg mt-8 w-full max-w-8xl mx-auto" id="comments">
+                <h2 class="text-4xl font-bold text-black mb-6 text-center">
+                 Drop Your Thoughts Here
+                </h2>
+                <form class="bg-purple-200 p-6 rounded-lg shadow-md flex flex-col items-center mb-6" id="comment-form">
+                 <div class="flex items-center space-x-4 mb-4">
+                  <div class="w-12 h-12 rounded-full border-2 border-black" id="user-avatar">
+                   <img alt="User avatar placeholder" class="w-full h-full rounded-full" src="https://static.vecteezy.com/system/resources/previews/012/850/918/non_2x/line-icon-for-avtar-vector.jpg"/>
+                  </div>
+                  <input class="w-60 p-2 border-2 border-gray-300 rounded-lg" id="username-input" placeholder="Your Name" required="" type="text"/>
+                 </div>
+                 <div class="flex flex-col md:flex-row justify-center items-center mb-4 space-y-4 md:space-y-0 md:space-x-4">
+                  <div class="flex space-x-2">
+                   <span class="star text-gray-400 cursor-pointer text-4xl" data-rating="1">
+                    ★
+                   </span>
+                   <span class="star text-gray-400 cursor-pointer text-4xl" data-rating="2">
+                    ★
+                   </span>
+                   <span class="star text-gray-400 cursor-pointer text-4xl" data-rating="3">
+                    ★
+                   </span>
+                   <span class="star text-gray-400 cursor-pointer text-4xl" data-rating="4">
+                    ★
+                   </span>
+                   <span class="star text-gray-400 cursor-pointer text-4xl" data-rating="5">
+                    ★
+                   </span>
+                   <input id="rating" type="hidden" value="0"/>
+                  </div>
+                  <button class="bg-black text-white px-6 py-2 rounded-lg font-bold shadow-md hover:bg-gray-800 transition" type="submit">
+                   Submit
+                  </button>
+                 </div>
+                 <textarea class="w-full p-3 border-2 border-gray-300 rounded-lg mb-3 bg-white text-black" id="comment-input" placeholder="Leave your comment..." required="" rows="3"></textarea>
+                </form>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="comments-list">
+                 <!-- Example comment item -->
+                 <div class="bg-white p-4 rounded-lg shadow-md">
+                  <div class="flex items-center mb-4">
+                   <div class="w-12 h-12 rounded-full border-2 border-black">
+                    <img alt="User avatar of John Doe" class="w-full h-full rounded-full" src="https://toppng.com/uploads/preview/cool-avatar-transparent-image-cool-boy-avatar-11562893383qsirclznyw.png"/>
+                   </div>
+                   <div class="ml-4">
+                    <h3 class="text-lg font-bold">
+                     John Doe
+                    </h3>
+                    <div class="flex">
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-gray-400 text-xl">
+                      ★
+                     </span>
+                    </div>
+                   </div>
+                  </div>
+                  <p class="text-gray-700">
+                   This is a sample comment. The user has rated this 4 stars.
+                  </p>
+                 </div>
+                 <div class="bg-white p-4 rounded-lg shadow-md">
+                  <div class="flex items-center mb-4">
+                   <div class="w-12 h-12 rounded-full border-2 border-black">
+                    <img alt="User avatar of Jane Smith" class="w-full h-full rounded-full" src="https://cdn.vectorstock.com/i/1000v/35/30/cute-boy-with-headphones-in-flat-cartoon-style-vector-50493530.jpg"/>
+                   </div>
+                   <div class="ml-4">
+                    <h3 class="text-lg font-bold">
+                     Jane Smith
+                    </h3>
+                    <div class="flex">
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-gray-400 text-xl">
+                      ★
+                     </span>
+                     <span class="text-gray-400 text-xl">
+                      ★
+                     </span>
+                    </div>
+                   </div>
+                  </div>
+                  <p class="text-gray-700">
+                   This is another sample comment. The user has rated this 3 stars.
+                  </p>
+                 </div>
+                 <div class="bg-white p-4 rounded-lg shadow-md">
+                  <div class="flex items-center mb-4">
+                   <div class="w-12 h-12 rounded-full border-2 border-black">
+                    <img alt="User avatar of Alice Johnson" class="w-full h-full rounded-full" src="https://th.bing.com/th/id/OIP.4j69ngYIvVdlMouaxL6uKgHaHa?w=512&h=512&rs=1&pid=ImgDetMain"/>
+                   </div>
+                   <div class="ml-4">
+                    <h3 class="text-lg font-bold">
+                     Alice Johnson
+                    </h3>
+                    <div class="flex">
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                    </div>
+                   </div>
+                  </div>
+                  <p class="text-gray-700">
+                   This is yet another sample comment. The user has rated this 5 stars.
+                  </p>
+                 </div>
+                 <div class="bg-white p-4 rounded-lg shadow-md">
+                  <div class="flex items-center mb-4">
+                   <div class="w-12 h-12 rounded-full border-2 border-black">
+                    <img alt="User avatar of Bob Brown" class="w-full h-full rounded-full" src="https://cdn-icons-png.flaticon.com/512/236/236831.png"/>
+                   </div>
+                   <div class="ml-4">
+                    <h3 class="text-lg font-bold">
+                     Bob Brown
+                    </h3>
+                    <div class="flex">
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-yellow-500 text-xl">
+                      ★
+                     </span>
+                     <span class="text-gray-400 text-xl">
+                      ★
+                     </span>
+                     <span class="text-gray-400 text-xl">
+                      ★
+                     </span>
+                    </div>
+                   </div>
+                  </div>
+                  <p class="text-gray-700">
+                   This is a sample comment. The user has rated this 3 stars.
+                  </p>
+                 </div>
+                </div>
+               </section>
+            <footer class="bg-white p-6 rounded-lg shadow-lg mt-8">
+                <h2 class="text-4xl font-bold text-center text-black mb-4" style="font-family: 'Lobster', cursive;">Thank You for Visiting Our Website!</h2>
+            </footer>
+        </main>
+    </div>
+   
+    <script src="script.js"></script>
+    <script src="dogBreeds.js"></script>
+</body>
+</html>
